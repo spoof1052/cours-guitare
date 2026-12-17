@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les box de la pentatonique</title>
+<meta name="claude:search" content="Cours de guitare pour débutants sur les 5 box (positions) de la gamme pentatonique, expliqué en do ré mi fa sol la si. On clique sur un manche interactif pour voir chaque box, écouter les notes, faire des exercices en tablature, des quiz de notes et d'oreille, et improviser sur un accompagnement. Style manche en palissandre avec des notes colorées, comme une méthode de guitare illustrée.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4e9d4,#1a110c);--ink:light-dark(#22150f,#f4e9d4);--soft:light-dark(#6b5444,#c9b49c);
+--card:light-dark(#fffaf0,#24170f);--line:light-dark(#e2d2b6,#3a281c);
+--wood:#3b2016;--wood2:#2a160f;--fret:#d9d4c8;--str:#e8dcc0;
+--do:#e63b2e;--re:#f2a20c;--mi:#1fa595;--sol:#3a7bd5;--la:#9a5bd0;--accent:#e63b2e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.05;margin:0 0 .5em;font-weight:800}
+h1{font-size:clamp(34px,5.5vw,56px)}
+h2{font-size:clamp(28px,4vw,42px)}
+h3{font-size:21px;line-height:1.2}
+p{max-width:68ch;margin:0 0 1em}
+nav{position:sticky;top:0;z-index:5;background:var(--wood2);color:#f4e9d4}
+nav .in{display:flex;gap:4px;align-items:center;overflow-x:auto;padding:8px max(5vw,16px);max-width:none}
+nav b{flex:none;margin-right:12px;font-size:16px}
+nav a{flex:none;color:#f4e9d4;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}
+nav a:hover,nav a:focus-visible{background:#ffffff1f}
+header{background:var(--wood);color:#f4e9d4}
+header p{color:#e5d3b8;font-size:18px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 14px}
+button{font:600 16px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid #ffffff40;background:#ffffff14;color:inherit;cursor:pointer}
+button:hover{background:#ffffff2a}
+button:focus-visible,a:focus-visible{outline:3px solid var(--re);outline-offset:2px}
+button[aria-pressed=true]{background:#f4e9d4;color:var(--wood2);border-color:#f4e9d4}
+button.play{background:var(--accent);border-color:var(--accent);color:#fff}
+.light button{border-color:var(--line);background:var(--card)}
+.light button:hover{background:var(--line)}
+.light button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.light .box button{background:#ffffff14;border-color:#ffffff40;color:#f4e9d4}
+.light .box button:hover{background:#ffffff2a}
+.light button.play{background:var(--accent);border-color:var(--accent);color:#fff}
+.board{overflow-x:auto;border-radius:14px;background:var(--wood2);padding:10px 6px;box-shadow:0 18px 40px #0005}
+.board svg{display:block;width:100%;min-width:760px;height:auto}
+.small .board{padding:6px 4px;box-shadow:none}
+.small .board svg{min-width:0}
+.tip{font-size:16px;color:#e5d3b8;margin-top:12px;min-height:3.2em}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 4px;border-radius:99px;background:#ffffff14;font-size:15px}
+.chip i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px;color:#fff}
+.scale{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:24px 0 12px}
+.note{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:clamp(15px,3vw,26px);color:#fff;border:none;padding:0;min-height:0;position:relative}
+.note.off{background:var(--line)!important;color:var(--soft);text-decoration:line-through}
+.arrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;max-width:520px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,4vw,48px);align-items:start}
+.alt{background:var(--card)}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:20px}
+.box{background:var(--wood);color:#f4e9d4;border-radius:14px;padding:16px}
+.box h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.box h3 span{font-size:14px;font-weight:400;color:#e5d3b8}
+.box p{font-size:15px;color:#e5d3b8;margin:10px 0 0}
+.hand{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.hand div{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.alt .hand div{background:var(--bg)}
+.hand b{display:block;font-size:30px;color:var(--accent)}
+.ex{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+.alt .ex{background:var(--bg)}
+.ex header{background:none;color:inherit;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ex header h3{margin:0}
+pre{overflow-x:auto;background:var(--wood2);color:#f4e9d4;border-radius:10px;padding:14px;font:15px/1.45 ui-monospace,Menlo,Consolas,monospace;margin:12px 0 8px}
+.ex p{font-size:16px;color:var(--soft);margin:0}
+.steps{display:grid;gap:10px;margin-top:20px}
+.step{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center}
+.bar{background:var(--line);border-radius:8px;overflow:hidden}
+.bar div{background:var(--accent);color:#fff;padding:10px 14px;font-size:15px;font-weight:600}
+.step b{font-size:15px}
+footer{background:var(--wood2);color:#e5d3b8;font-size:15px}
+.cats{display:flex;gap:8px;margin:8px 0 8px;flex-wrap:wrap}
+.cats a{flex:none;padding:10px 14px;border-radius:99px;background:var(--wood);color:#f4e9d4;text-decoration:none;font-weight:600;font-size:15px}
+h3.cat{font-size:clamp(22px,3vw,28px);margin:40px 0 4px;scroll-margin-top:72px}
+.sym{font-size:16px;color:var(--soft)}
+.score{font-weight:800;font-size:18px;color:var(--accent)}
+.ans{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0 10px}
+.ans button{color:#fff!important;border:none!important;padding:0 4px}
+.ans button.no{opacity:.35}
+.quiz .board{margin-top:4px}
+.quiz .board svg{min-width:0}
+.tempo{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}
+.tempo input{width:140px;accent-color:var(--accent)}
+.chords{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 14px}
+.chords div{background:var(--wood);color:#f4e9d4;border-radius:10px;padding:16px 8px;text-align:center;font-weight:800;font-size:20px;transition:background .1s}
+.chords div.on{background:var(--accent)}
+.key{border-left:4px solid var(--accent);padding:4px 0 4px 16px;font-size:18px;font-weight:600}
+@media(max-width:600px){.step{grid-template-columns:1fr;gap:4px}.hand{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="in"><b>Cours de guitare</b>
+<a href="#manche">Le manche</a><a href="#gamme">De do à la penta</a><a href="#lire">Lire un diagramme</a><a href="#box">Les 5 box</a><a href="#relier">Relier les box</a><a href="#exercices">Exercices</a><a href="#programme">Programme</a></div></nav>
+
+<header class="band" id="manche"><div class="in">
+<h1>Les 5 box de la pentatonique</h1>
+<p>Cinq petites formes à apprendre par cœur, et tout le manche de la guitare s'ouvre à vous. Choisissez une box, regardez où poser vos doigts, puis écoutez-la.</p>
+<div class="ctrl" id="pick" role="group" aria-label="Choisir une box"></div>
+<div class="board"><svg id="big" viewBox="0 0 1000 250" role="img" aria-label="Manche de guitare avec les notes de la gamme pentatonique"></svg></div>
+<div class="ctrl">
+<button class="play" id="playBox">Écouter la box</button>
+<button id="labNotes" aria-pressed="true">Voir les notes</button>
+<button id="labFing" aria-pressed="false">Voir les doigts</button>
+</div>
+<div class="legend" id="legend"></div>
+<p class="tip" id="tip"></p>
+</div></header>
+
+<section class="band" id="gamme"><div class="in light">
+<h2>On part de do ré mi fa sol la si, on enlève deux notes</h2>
+<p>Vous connaissez déjà la gamme de do : <b>do ré mi fa sol la si</b>, sept notes. « Penta » veut dire cinq. Pour obtenir la gamme pentatonique, on retire simplement <b>fa</b> et <b>si</b>. Il reste <b>do ré mi sol la</b>.</p>
+<div class="scale" id="scale"></div>
+<div class="ctrl"><button class="play" id="playSeven">Écouter les 7 notes</button><button id="playFive">Écouter les 5 notes</button></div>
+<div class="two" style="margin-top:20px">
+<div><h3>Pourquoi enlever fa et si ?</h3><p>Fa est collé à mi, et si est collé à do : ce sont des demi-tons, les notes qui « frottent ». Sans elles, aucune note ne sonne faux. C'est pour cela que la pentatonique est la gamme préférée des débutants pour improviser, en rock, en blues ou en pop.</p></div>
+<div><h3>Do ou la, c'est la même famille</h3><p>Les notes <b>la do ré mi sol</b> sont exactement les mêmes que do ré mi sol la, rangées à partir de la. On appelle cela la pentatonique de la mineur. Sur le manche, on commence souvent la box 1 sur un <b>la</b>, à la 5e case. Les deux noms désignent les mêmes cinq notes.</p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="lire"><div class="in light">
+<h2>Lire un diagramme en 30 secondes</h2>
+<div class="two">
+<div>
+<p>Le dessin représente le manche vu de face, comme si la guitare était posée sur vos genoux et que vous regardiez vers le bas.</p>
+<p><b>Les lignes horizontales</b> sont les cordes. En haut, la corde la plus fine (mi aigu), en bas la plus grosse (mi grave). C'est la même convention que les tablatures.</p>
+<p><b>Les colonnes</b> sont les cases, numérotées sous le manche. <b>Les ronds</b> sont les notes à jouer. Le rond rouge, c'est <b>do</b> : votre point de repère.</p>
+</div>
+<div>
+<h3>Les numéros des doigts (main gauche)</h3>
+<div class="hand"><div><b>1</b>index</div><div><b>2</b>majeur</div><div><b>3</b>annulaire</div><div><b>4</b>auriculaire</div></div>
+<p>Règle simple : <b>un doigt par case</b>. Dans la box 1, l'index reste sur la case 5, l'annulaire sur la 7 et l'auriculaire sur la 8. Cliquez sur « Voir les doigts » en haut de la page pour l'afficher sur chaque box.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="box"><div class="in light">
+<h2>Les 5 box, une par une</h2>
+<p>Chaque box tient dans quatre ou cinq cases et contient deux notes par corde. Apprenez la box 1 en premier, puis ajoutez les autres une à une. Cliquez sur une box pour l'entendre.</p>
+<div class="boxes" id="boxes"></div>
+</div></section>
+
+<section class="band alt" id="relier"><div class="in light">
+<h2>Les box s'emboîtent comme des pièces de puzzle</h2>
+<div class="two">
+<div>
+<p class="key">Le bord droit d'une box est le bord gauche de la suivante.</p>
+<p>Les notes de droite de la box 1 (cases 7 et 8) sont exactement les notes de gauche de la box 2. Quand vous connaissez deux box voisines, vous pouvez glisser de l'une à l'autre sans vous perdre.</p>
+<p>Après la box 5, on retombe sur la box 1, douze cases plus haut (case 17). Le dessin se répète à l'infini.</p>
+<div class="ctrl"><button id="showAll">Afficher les 5 box sur le manche</button></div>
+</div>
+<div class="steps" id="chain"></div>
+</div>
+</div></section>
+
+<section class="band" id="exercices"><div class="in light">
+<h2>Exercices, du plus simple au plus musical</h2>
+<p>Jouez lentement, avec un métronome vers 60. Le chiffre sur chaque ligne indique la case. Cliquez sur « Écouter » pour entendre le résultat attendu. Variez les plaisirs : un peu de chaque famille à chaque séance.</p>
+<div class="scroll cats"><a href="#ex-tech">Technique</a><a href="#ex-ryt">Rythme</a><a href="#ex-quiz">Mémoire et oreille</a><a href="#ex-impro">Improviser</a></div>
+<h3 class="cat" id="ex-tech">Technique : placer les doigts</h3>
+<p class="sym">Dans les tablatures : <b>h</b> = hammer-on (on frappe la corde avec le doigt sans regratter), <b>p</b> = pull-off (on tire la corde en relâchant le doigt), <b>/</b> = glissé vers la case suivante sans relâcher.</p>
+<div id="exs" data-c="tech"></div>
+<h3 class="cat" id="ex-ryt">Rythme : jouer en mesure</h3>
+<div id="exs2" data-c="ryt"></div>
+<h3 class="cat" id="ex-quiz">Mémoire et oreille</h3>
+<div class="two">
+<div class="ex quiz"><header><h3>Quiz : quelle est cette note ?</h3><span class="score" id="qScore">0 / 0</span></header>
+<div class="ctrl" id="qBox" role="group" aria-label="Box du quiz"></div>
+<div class="board"><svg id="qSvg" viewBox="0 0 420 250" role="img" aria-label="Manche avec une note mystère"></svg></div>
+<div class="ans" id="qAns"></div><p id="qMsg">Le rond blanc est la note mystère. Retrouvez son nom à partir du do le plus proche.</p></div>
+<div class="ex quiz"><header><h3>Oreille : reconnaître la note</h3><span class="score" id="eScore">0 / 0</span></header>
+<p>On entend d'abord <b>do</b>, puis une note mystère de la gamme. Laquelle ? Chantez do ré mi sol la dans votre tête pour la retrouver.</p>
+<div class="ctrl"><button class="play" id="eNew">Nouvelle note</button><button id="eAgain">Réécouter</button></div>
+<div class="ans" id="eAns"></div><p id="eMsg">Cliquez sur « Nouvelle note » pour commencer.</p></div>
+</div>
+<div id="exs3" data-c="mem"></div>
+<h3 class="cat" id="ex-impro">Improviser sur un accompagnement</h3>
+<div class="ex impro"><header><h3>Votre premier solo, sur la mineur et sol</h3></header>
+<p>Lancez l'accompagnement, restez dans la box 1 et jouez ce que vous voulez : aucune note ne sonne faux. Commencez par des phrases de trois ou quatre notes, laissez des silences, et terminez vos phrases sur un <b>la</b> ou un <b>do</b>.</p>
+<div class="ctrl"><button class="play" id="bPlay">Lancer l'accompagnement</button>
+<label class="tempo" for="bTempo">Tempo <input type="range" id="bTempo" min="60" max="120" step="5" value="80"> <output id="bOut">80</output></label></div>
+<div class="chords" id="bChords"></div>
+<p>Défis : 1. ne jouer que deux notes différentes pendant une minute. 2. jouer uniquement sur les deux cordes aiguës. 3. répondre à chaque phrase par une phrase « miroir » qui redescend. 4. passer dans la box 2 au milieu du solo.</p></div>
+</div></section>
+
+<section class="band alt" id="programme"><div class="in light">
+<h2>Quatre semaines pour connaître les 5 box</h2>
+<p>Dix à quinze minutes par jour suffisent. Une séance type : 3 minutes de technique, 3 minutes de rythme, un quiz, puis le reste en improvisation.</p>
+<div class="steps" id="plan"></div>
+</div></section>
+
+<footer class="band"><div class="in">
+<p>Accordage standard : mi la ré sol si mi. Les box sont données en do majeur pentatonique, qui a les mêmes notes que la mineur pentatonique. Pour jouer dans une autre tonalité, déplacez toutes les formes ensemble le long du manche.</p>
+</div></footer>
+
+<script>
+{
+const N={0:'Do',2:'Ré',4:'Mi',5:'Fa',7:'Sol',9:'La',11:'Si'};
+const C={0:'var(--do)',2:'var(--re)',4:'var(--mi)',7:'var(--sol)',9:'var(--la)'};
+const OPEN=[64,59,55,50,45,40]; // corde 1 (mi aigu) à 6 (mi grave)
+const PENTA=[0,2,4,7,9];
+// box : [corde 6..1] -> cases ; start = case de l'index
+const BOX=[
+ {s:5,f:[[5,8],[5,7],[5,7],[5,7],[5,8],[5,8]],t:"La plus connue. Elle commence sur le la de la 5e case, corde grave. Index en case 5, annulaire en 7, auriculaire en 8."},
+ {s:7,f:[[8,10],[7,10],[7,10],[7,9],[8,10],[8,10]],t:"Elle part du do de la case 8 sur la grosse corde. Pratique pour monter vers les aigus après la box 1."},
+ {s:10,f:[[10,12],[10,12],[10,12],[9,12],[10,13],[10,12]],t:"Un seul écart : sur la corde de sol, l'index recule d'une case (case 9)."},
+ {s:12,f:[[12,15],[12,15],[12,14],[12,14],[13,15],[12,15]],t:"Autour de la case 12, là où le manche a souvent deux points. Repère facile à trouver."},
+ {s:14,f:[[15,17],[15,17],[14,17],[14,17],[15,17],[15,17]],t:"La dernière. Juste après elle, à la case 17, la box 1 recommence une octave plus haut."}
+];
+const FRETS=17,W=1000,H=250,X0=40,FW=(W-X0-12)/FRETS,Y0=28,SG=36;
+const fx=f=>f===0?X0-18:X0+(f-.5)*FW, sy=s=>Y0+s*SG; // s: 0 = corde 1 (aigu)
+const pc=m=>((m%12)+12)%12;
+let cur=0,lab='n',all=false,ctx;
+const inBox=(b,s,f)=>BOX[b].f[5-s].includes(f);
+const finger=(b,f)=>Math.min(4,Math.max(1,f-BOX[b].s+1));
+
+function draw(svg,opt){
+ const a=opt.from??0,z=opt.to??FRETS,w=opt.w??W,fw=(w-60)/(z-a+(a===0?0:1)),x0=a===0?40:20;
+ const X=f=>a===0?(f===0?x0-18:x0+(f-.5)*fw):x0+(f-a+.5)*fw, XL=f=>a===0?x0+f*fw:x0+(f-a+1)*fw;
+ let h=`<rect x="${a===0?x0:x0}" y="${Y0-14}" width="${w-x0-12}" height="${SG*5+28}" fill="var(--wood)" rx="4"/>`;
+ [3,5,7,9,15,17].forEach(f=>{if(f>=a&&f<=z)h+=`<circle cx="${X(f)}" cy="${Y0+SG*2.5}" r="7" fill="#ffffff26"/>`});
+ if(12>=a&&12<=z)h+=`<circle cx="${X(12)}" cy="${Y0+SG*1.5}" r="7" fill="#ffffff26"/><circle cx="${X(12)}" cy="${Y0+SG*3.5}" r="7" fill="#ffffff26"/>`;
+ for(let f=(a===0?0:a-1);f<=z;f++){const x=a===0?x0+f*fw:x0+(f-a+1)*fw;h+=`<line x1="${x}" x2="${x}" y1="${Y0-14}" y2="${Y0+SG*5+14}" stroke="${f===0?'#f4e9d4':'var(--fret)'}" stroke-width="${f===0?7:2}"/>`;}
+ for(let s=0;s<6;s++)h+=`<line x1="${x0-28}" x2="${w-12}" y1="${sy(s)}" y2="${sy(s)}" stroke="var(--str)" stroke-width="${1+s*.45}"/>`;
+ for(let f=Math.max(a,1);f<=z;f++)h+=`<text x="${X(f)}" y="${H-12}" text-anchor="middle" fill="#c9b49c" font-size="15" font-family="Archivo">${f}</text>`;
+ const r=opt.r??14;
+ for(let s=0;s<6;s++)for(let f=a;f<=z;f++){
+  const m=OPEN[s]+f,p=pc(m);if(!PENTA.includes(p))continue;
+  const b=opt.box,on=b==null||inBox(b,s,f);
+  if(!on&&!opt.ghost)continue;
+  if(opt.quiz){const q=opt.quiz===`${s}-${f}`;h+=`<g><circle cx="${X(f)}" cy="${sy(s)}" r="${q?r+5:r}" fill="${q?'#fff':'#8a7663'}" stroke="${p===0&&!q?'var(--do)':'none'}" stroke-width="4"/>${q?`<text x="${X(f)}" y="${sy(s)+6}" text-anchor="middle" fill="var(--wood2)" font-weight="800" font-size="17" font-family="Archivo">?</text>`:''}</g>`;continue}
+  const t=opt.lab==='f'&&b!=null&&on?finger(b,f):N[p];
+  h+=`<g data-k="${s}-${f}" opacity="${on?1:.22}"><circle cx="${X(f)}" cy="${sy(s)}" r="${r+(p===0&&on?2:0)}" fill="${C[p]}" stroke="${p===0&&on?'#fff':'none'}" stroke-width="3"/><text x="${X(f)}" y="${sy(s)+5}" text-anchor="middle" fill="#fff" font-weight="800" font-size="${t.length>2?11:13}" font-family="Archivo">${t}</text></g>`;
+ }
+ if(opt.allBoxes){ // bandes de couleur pour chaque box
+  let g='';BOX.forEach((B,i)=>{const fs=B.f.flat(),lo=Math.min(...fs),hi=Math.max(...fs);g+=`<rect x="${XL(lo-1)+3}" y="${Y0-24+(i%2)*0}" width="${XL(hi)-XL(lo-1)-6}" height="8" rx="4" fill="${['var(--do)','var(--re)','var(--mi)','var(--sol)','var(--la)'][i]}" transform="translate(0,${i%2?SG*5+40:-6})"/><text x="${(XL(lo-1)+XL(hi))/2}" y="${i%2?Y0+SG*5+32:Y0-18}" text-anchor="middle" fill="#f4e9d4" font-size="12" font-weight="600" font-family="Archivo">box ${i+1}</text>`});
+  h=g+h;
+ }
+ svg.innerHTML=h;
+}
+const big=document.getElementById('big');
+function render(){
+ draw(big,all?{ghost:false,allBoxes:false}:{box:cur,ghost:true,lab});
+ document.querySelectorAll('#pick button').forEach((b,i)=>b.setAttribute('aria-pressed',all?i===5:i===cur));
+ document.getElementById('tip').textContent=all?"Toutes les notes do ré mi sol la sur le manche. Chaque box n'est qu'une petite fenêtre de ce grand dessin.":`Box ${cur+1} : ${BOX[cur].t}`;
+ document.getElementById('labNotes').setAttribute('aria-pressed',lab==='n');
+ document.getElementById('labFing').setAttribute('aria-pressed',lab==='f');
+}
+document.getElementById('pick').innerHTML=BOX.map((b,i)=>`<button data-b="${i}">Box ${i+1}</button>`).join('')+`<button data-b="all">Tout le manche</button>`;
+document.getElementById('pick').addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.b;if(v==null)return;all=v==='all';if(!all)cur=+v;render()});
+document.getElementById('labNotes').onclick=()=>{lab='n';render()};
+document.getElementById('labFing').onclick=()=>{lab='f';all=false;render()};
+document.getElementById('showAll').onclick=()=>{all=true;render();document.getElementById('manche').scrollIntoView()};
+document.getElementById('legend').innerHTML=PENTA.map(p=>`<span class="chip"><i style="background:${C[p]}">${N[p]}</i>${p===0?'do, la note repère':N[p].toLowerCase()}</span>`).join('');
+
+// --- son ---
+function ac(){ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();return ctx}
+function pluck(m,t){const c=ctx,o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();
+ const fq=440*2**((m-69)/12);o.type='triangle';o.frequency.value=fq;o2.type='sine';o2.frequency.value=fq*2;
+ lp.type='lowpass';lp.frequency.setValueAtTime(fq*6,t);lp.frequency.exponentialRampToValueAtTime(fq*1.5,t+.6);
+ g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+1.4);
+ const g2=c.createGain();g2.gain.value=.25;o.connect(lp);o2.connect(g2).connect(lp);lp.connect(g).connect(c.destination);o.start(t);o2.start(t);o.stop(t+1.5);o2.stop(t+1.5)}
+let timers=[];
+function play(seq,dt=.34,svg,dts){try{ac()}catch(e){return}timers.forEach(clearTimeout);timers=[];let t=ctx.currentTime+.05;const t0=t;
+ seq.forEach(([s,f],i)=>{pluck(OPEN[s-1]+f,t);if(svg)timers.push(setTimeout(()=>flash(svg,s-1,f),(t-t0+.05)*1000));t+=dts?dts[i%dts.length]:dt})}
+function playMidi(ms,dt=.4){try{ac()}catch(e){return}const t0=ctx.currentTime+.05;ms.forEach((m,i)=>pluck(m,t0+i*dt))}
+function flash(svg,s,f){const g=svg.querySelector(`[data-k="${s}-${f}"] circle`);if(!g)return;const r=g.getAttribute('r');g.setAttribute('r',+r+7);setTimeout(()=>g.setAttribute('r',r),260)}
+const up=b=>{const q=[];BOX[b].f.forEach((fr,i)=>fr.forEach(f=>q.push([6-i,f])));return q};
+document.getElementById('playBox').onclick=()=>{if(all){all=false;render()}const u=up(cur);play([...u,...u.slice(0,-1).reverse()],.3,big)};
+
+// --- gamme ---
+const seven=[0,2,4,5,7,9,11];
+document.getElementById('scale').innerHTML=seven.map(p=>`<button class="note${PENTA.includes(p)?'':' off'}" data-m="${60+p}" style="background:${C[p]||'var(--line)'}" aria-label="${N[p]}">${N[p]}</button>`).join('');
+document.getElementById('scale').addEventListener('click',e=>{const b=e.target.closest('button');if(b)playMidi([+b.dataset.m])});
+document.getElementById('playSeven').onclick=()=>playMidi([60,62,64,65,67,69,71,72]);
+document.getElementById('playFive').onclick=()=>playMidi([60,62,64,67,69,72]);
+
+// --- petites box ---
+document.getElementById('boxes').innerHTML=BOX.map((b,i)=>{const fs=b.f.flat();return `<div class="box small"><h3>Box ${i+1}<span>cases ${Math.min(...fs)} à ${Math.max(...fs)}</span></h3><div class="board"><svg viewBox="0 0 420 250" data-i="${i}" role="img" aria-label="Diagramme de la box ${i+1}"></svg></div><p>${b.t}</p><div class="ctrl" style="margin-bottom:0"><button class="play" data-p="${i}">Écouter</button><button data-v="${i}">Voir en grand</button></div></div>`}).join('');
+document.querySelectorAll('#boxes svg').forEach(svg=>{const i=+svg.dataset.i,fs=BOX[i].f.flat();draw(svg,{box:i,from:Math.min(...fs),to:Math.max(...fs),w:420,lab:'f',r:15})});
+document.getElementById('boxes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.p!=null){const i=+b.dataset.p;play(up(i),.3,document.querySelector(`#boxes svg[data-i="${i}"]`))}
+ if(b.dataset.v!=null){cur=+b.dataset.v;all=false;render();document.getElementById('manche').scrollIntoView()}});
+
+// --- chaîne ---
+document.getElementById('chain').innerHTML=BOX.map((b,i)=>{const fs=b.f.flat(),lo=Math.min(...fs),hi=Math.max(...fs);return `<div class="step"><b>Box ${i+1}</b><div class="bar" style="position:relative;height:40px;background:var(--line)"><div style="position:absolute;left:${(lo-1)/18*100}%;width:${(hi-lo+1)/18*100}%;top:0;bottom:0;padding:8px 6px;white-space:nowrap;text-align:center;background:${['var(--do)','var(--re)','var(--mi)','var(--sol)','var(--la)'][i]}">${lo}–${hi}</div></div></div>`}).join('')+`<p style="font-size:15px;color:var(--soft);margin:6px 0 0">Position de chaque box sur les 18 premières cases. Les zones se chevauchent : ce sont les notes partagées.</p>`;
+
+// --- exercices ---
+function tab(seq){const L=['e','B','G','D','A','E'].map(c=>c+'|-');seq.forEach(([s,f,l])=>{const v=l??String(f),w=Math.max(2,v.length);for(let i=0;i<6;i++)L[i]+=(i===s-1?v:'').padEnd(w,'-')+'-'});return L.map(l=>l+'|').join('\n')}
+const u1=up(0);
+const g3=[];for(let i=0;i<u1.length-2;i++)g3.push(u1[i],u1[i+1],u1[i+2]);
+const lig=[];[[6,5,8],[5,5,7],[4,5,7],[3,5,7],[2,5,8],[1,5,8]].forEach(([c,a,b])=>lig.push([c,a],[c,b,'h'+b]));
+const pull=[];[[1,8,5],[2,8,5],[3,7,5],[4,7,5],[5,7,5],[6,8,5]].forEach(([c,a,b])=>pull.push([c,a],[c,b,'p'+b]));
+const skip=[];for(let i=0;i<u1.length-2;i++)skip.push(u1[i],u1[i+2]);
+const dbl=[];u1.forEach(n=>dbl.push(n,n));
+const u2=up(1),u3=up(2);
+const EX=[
+ {c:'tech',t:"1. Monter et descendre la box 1",d:"L'exercice de base. Une note à la fois, en disant le nom de la note dans votre tête. Quand c'est fluide sans regarder, passez au suivant.",s:[...u1,...u1.slice(0,-1).reverse()]},
+ {c:'tech',t:"2. Chanter do ré mi sol la do",d:"Dans la box 1, on trouve une gamme de do complète sur les trois cordes aiguës. Chantez les notes en même temps que vous les jouez.",s:[[3,5],[3,7],[2,5],[2,8],[1,5],[1,8]]},
+ {c:'tech',t:"3. Par groupes de trois",d:"Une note, la suivante, la suivante, puis on recommence un cran plus haut. Cela vous apprend à vous déplacer librement dans la box.",s:g3.slice(0,18)},
+ {c:'tech',t:"4. Sauter une note",d:"On joue une note, puis celle d'après la suivante. Ces petits sauts sonnent tout de suite plus mélodiques qu'une gamme qui monte.",s:skip},
+ {c:'tech',t:"5. Hammer-on sur chaque corde",d:"Grattez seulement la première note, puis frappez la corde avec l'annulaire ou l'auriculaire pour faire sonner la seconde. Le son doit être aussi fort que la note grattée.",s:lig,dt:.24},
+ {c:'tech',t:"6. Pull-off en descendant",d:"L'inverse du hammer-on : posez les deux doigts, grattez, puis retirez le doigt du haut en accrochant légèrement la corde vers le bas.",s:pull,dt:.24},
+ {c:'tech',t:"7. Votre premier plan de solo",d:"Un petit motif bluesy très classique. Faites durer la dernière note, c'est elle qui conclut la phrase.",s:[[1,8],[1,5],[2,8],[2,5],[3,7],[3,5],[4,7]],dt:.28},
+ {c:'tech',t:"8. Glisser de la box 1 à la box 2",d:"Commencez dans la box 1, puis sur la corde de sol, glissez de la case 7 à la case 9 sans relâcher la pression : vous voilà dans la box 2.",s:[[6,5],[6,8],[5,5],[5,7],[4,5],[4,7],[3,5],[3,7],[3,9,'/9'],[2,8],[2,10],[1,8],[1,10]]},
+ {c:'tech',t:"9. Box 2 et box 3 à la suite",d:"Montez la box 2, puis la box 3. Ensuite redescendez la box 3. Regardez le diagramme en grand si vous hésitez.",s:[...u2,...u3,...u3.slice(0,-1).reverse()],dt:.26},
+ {c:'ryt',t:"10. Chaque note deux fois",d:"Deux notes par temps, en alternant le médiator : bas, haut, bas, haut. Tapez du pied sur chaque temps.",s:dbl,dt:.22},
+ {c:'ryt',t:"11. Le galop : longue, courte, courte",d:"Rythme très utilisé en rock. La première note dure un demi-temps, les deux suivantes un quart de temps chacune.",s:[[6,5],[6,8],[6,8],[5,5],[5,7],[5,7],[4,5],[4,7],[4,7],[3,5],[3,7],[3,7]],dts:[.4,.2,.2]},
+ {c:'ryt',t:"12. Question, réponse",d:"Une phrase qui monte et s'arrête sur une note en suspens (ré), puis une phrase qui redescend et se pose sur la (la note de repos). Respectez le silence au milieu.",s:[[3,5],[3,7],[2,5],[2,8],[3,7],[3,7],[2,5],[3,7],[3,5],[4,7]],dts:[.3,.3,.3,.3,.9,.3,.3,.3,.3,.9]},
+ {c:'mem',t:"13. Trouver tous les do du manche",d:"Jouez chaque do, de la gauche vers la droite du manche, en disant « do » à voix haute. Certains sonnent pareil à deux endroits différents. Le do est le repère qui permet de retrouver toutes les autres notes.",s:[[5,3],[3,5],[6,8],[1,8],[4,10],[2,13],[5,15],[3,17]],dt:.45}
+];
+const exHtml=c=>EX.map((e,i)=>e.c!==c?'':`<div class="ex"><header><h3>${e.t}</h3><button class="play" data-e="${i}">Écouter</button></header><pre>${tab(e.s)}</pre><p>${e.d}</p></div>`).join('');
+['exs','exs2','exs3'].forEach(id=>{const el=document.getElementById(id);el.innerHTML=exHtml(el.dataset.c);el.addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(b){const x=EX[+b.dataset.e];play(x.s,x.dt||.32,null,x.dts)}})});
+
+// --- quiz : nom de la note ---
+let qb=0,qT=null,qOk=0,qN=0,qDone=false;
+document.getElementById('qBox').innerHTML=BOX.map((b,i)=>`<button data-q="${i}">Box ${i+1}</button>`).join('');
+const NAMES=PENTA.map(p=>[p,N[p]]);
+const ansHtml=pre=>NAMES.map(([p,n])=>`<button data-${pre}="${p}" style="background:${C[p]}">${n}</button>`).join('');
+document.getElementById('qAns').innerHTML=ansHtml('a');
+document.getElementById('eAns').innerHTML=ansHtml('a');
+function qNew(){const u=up(qb);let n;do{n=u[Math.floor(Math.random()*u.length)]}while(qT&&n[0]===qT[0]&&n[1]===qT[1]);qT=n;qDone=false;
+ const fs=BOX[qb].f.flat();draw(document.getElementById('qSvg'),{box:qb,from:Math.min(...fs),to:Math.max(...fs),w:420,r:15,quiz:`${n[0]-1}-${n[1]}`});
+ document.getElementById('qSvg').setAttribute('viewBox','0 0 420 250');
+ document.querySelectorAll('#qAns button').forEach(b=>b.classList.remove('no'));
+ document.querySelectorAll('#qBox button').forEach((b,i)=>b.setAttribute('aria-pressed',i===qb));
+ document.getElementById('qMsg').textContent="Le rond blanc est la note mystère. Retrouvez son nom à partir du do le plus proche (les do sont entourés)."}
+document.getElementById('qBox').addEventListener('click',e=>{const b=e.target.closest('button');if(b){qb=+b.dataset.q;qNew()}});
+document.getElementById('qAns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||qDone)return;const p=+b.dataset.a,m=OPEN[qT[0]-1]+qT[1],ok=pc(m)===p;
+ qN++;if(ok)qOk++;qDone=true;document.getElementById('qScore').textContent=`${qOk} / ${qN}`;
+ try{ac();pluck(m,ctx.currentTime+.02)}catch(x){}
+ document.querySelectorAll('#qAns button').forEach(x=>x.classList.toggle('no',+x.dataset.a!==pc(m)));
+ document.getElementById('qMsg').textContent=(ok?'Bravo ! ':'Presque. ')+`C'était ${N[pc(m)].toLowerCase()}, corde ${qT[0]}, case ${qT[1]}. Note suivante dans un instant…`;
+ setTimeout(qNew,1800)});
+qNew();
+
+// --- quiz : oreille ---
+let eT=null,eOk=0,eN=0,eDone=true;
+const eHear=()=>{if(eT==null)return;try{ac()}catch(x){return}const t=ctx.currentTime+.05;pluck(60,t);pluck(60+eT,t+.9)};
+document.getElementById('eNew').onclick=()=>{let n;do{n=PENTA[Math.floor(Math.random()*5)]}while(n===eT);eT=n;eDone=false;document.querySelectorAll('#eAns button').forEach(b=>b.classList.remove('no'));document.getElementById('eMsg').textContent="Do… puis la note mystère. À vous !";eHear()};
+document.getElementById('eAgain').onclick=eHear;
+document.getElementById('eAns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(eT==null||eDone){try{ac();pluck(60+ +b.dataset.a,ctx.currentTime+.02)}catch(x){}return}
+ const ok=+b.dataset.a===eT;eN++;if(ok)eOk++;eDone=true;document.getElementById('eScore').textContent=`${eOk} / ${eN}`;
+ document.querySelectorAll('#eAns button').forEach(x=>x.classList.toggle('no',+x.dataset.a!==eT));
+ document.getElementById('eMsg').textContent=(ok?'Bravo ! ':'Presque. ')+`C'était ${N[eT].toLowerCase()}. Cliquez sur une couleur pour comparer, puis « Nouvelle note ».`});
+
+// --- accompagnement ---
+const PROG=[['La m',[45,57,60,64]],['La m',[45,57,60,64]],['Sol',[43,55,59,62]],['Sol',[43,55,59,62]]];
+document.getElementById('bChords').innerHTML=PROG.map(c=>`<div>${c[0]}</div>`).join('');
+let bOn=false,bTimer=null,bBeat=0,bNext=0;
+const bTempo=document.getElementById('bTempo');
+bTempo.oninput=()=>document.getElementById('bOut').textContent=bTempo.value;
+function strum(ms,t,v){ms.forEach((m,i)=>{const c=ctx,o=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();o.type='sawtooth';o.frequency.value=440*2**((m-69)/12);lp.type='lowpass';lp.frequency.value=1200;
+ const tt=t+i*.012;g.gain.setValueAtTime(.0001,tt);g.gain.exponentialRampToValueAtTime(.07*v,tt+.01);g.gain.exponentialRampToValueAtTime(.0001,tt+.5);o.connect(lp).connect(g).connect(c.destination);o.start(tt);o.stop(tt+.55)})}
+function tick(){while(bNext<ctx.currentTime+.15){const bar=Math.floor(bBeat/4)%4,b=bBeat%4,ms=PROG[bar][1];
+  strum(b===0?ms:ms.slice(1),bNext,b===0?1.2:.7);
+  if(b===0){const d=(bNext-ctx.currentTime)*1000;setTimeout(()=>document.querySelectorAll('#bChords div').forEach((x,i)=>x.classList.toggle('on',i===bar&&bOn)),Math.max(0,d))}
+  bNext+=60/ +bTempo.value;bBeat++}}
+document.getElementById('bPlay').onclick=()=>{try{ac()}catch(x){return}bOn=!bOn;const b=document.getElementById('bPlay');
+ if(bOn){bBeat=0;bNext=ctx.currentTime+.1;tick();bTimer=setInterval(tick,50);b.textContent="Arrêter l'accompagnement"}
+ else{clearInterval(bTimer);document.querySelectorAll('#bChords div').forEach(x=>x.classList.remove('on'));b.textContent="Lancer l'accompagnement"}};
+
+
+// --- programme ---
+const PLAN=[["Semaine 1","Box 1 : monter, descendre, sauter une note (ex. 1, 2, 4), chaque note deux fois (ex. 10) et le quiz sur la box 1",25],["Semaine 2","Groupes de trois, hammer-on et pull-off (ex. 3, 5, 6), le galop (ex. 11) et le premier plan de solo (ex. 7). Première improvisation sur l'accompagnement",50],["Semaine 3","Box 2, le glissé de la box 1 à la box 2 (ex. 8), question-réponse (ex. 12) et le quiz d'oreille",75],["Semaine 4","Box 3, 4 et 5 (ex. 9), tous les do du manche (ex. 13) et le quiz sur chaque box. Improvisez en changeant de box",100]];
+document.getElementById('plan').innerHTML=PLAN.map(([w,t,p])=>`<div class="step"><b>${w}</b><div><span>${t}</span><div class="bar" style="height:10px;margin-top:6px"><div style="width:${p}%;height:10px;padding:0"></div></div></div></div>`).join('');
+render();
+}
+</script>
+</body>
+</html>
